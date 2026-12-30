@@ -20,8 +20,13 @@
     <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.4"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></symbol>
     <symbol id="yt" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M4 4.4Q12 3.6 20 4.4Q23.2 4.8 23.6 8Q24 12 23.6 16Q23.2 19.2 20 19.6Q12 20.4 4 19.6Q.8 19.2.4 16Q0 12 .4 8Q.8 4.8 4 4.4ZM9.6 8.2V15.8L16.2 12Z"/></symbol>
     <symbol id="tt" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+    <symbol id="yaprak" viewBox="0 0 24 24"><path fill="currentColor" d="M2 22C2 9 9 2 22 2C22 15 15 22 2 22Z"/></symbol>
     <symbol id="ok" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6H18V16" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   </svg>
+
+  <!-- Yavaşça akan çiçekli arka plan (gorseller/desen.svg) -->
+  <div class="desen desen-sayfa" aria-hidden="true"></div>
+  <div class="ilerleme" aria-hidden="true"></div>
 
   <header class="site-header">
     <a class="brand" href="#ust">Lezzet Günlüğü</a>
@@ -37,7 +42,7 @@
   <main id="ust">
     <section class="hero">
       <div class="hero-text">
-        <h1>Jeyan Bulca</h1>
+        <h1 aria-label="Jeyan Bulca"><span aria-hidden="true"><span class="kelime"><span style="--i:0">J</span><span style="--i:1">e</span><span style="--i:2">y</span><span style="--i:3">a</span><span style="--i:4">n</span></span> <span class="kelime"><span style="--i:5">B</span><span style="--i:6">u</span><span style="--i:7">l</span><span style="--i:8">c</span><span style="--i:9">a</span></span></span></h1>
         <p class="lead">Her güne bir tabak yemek bırakıyorum. Gerçek, ev yapımı, biraz komik, çokça lezzetli.</p>
         <div class="actions">
           <a class="btn" href="https://www.youtube.com/@m.jeyanbulca" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#yt" /></svg>YouTube</a>
@@ -50,42 +55,47 @@
       </div>
     </section>
 
-    <section id="video" class="video">
-      <div class="video-text">
+    <!-- Kayan şerit: tarif adları scripts.js ile gelir -->
+    <div class="serit" aria-hidden="true"><div class="serit-ic" id="serit"></div></div>
+
+    <section id="video" class="video koyu">
+      <div class="desen" aria-hidden="true"></div>
+      <div class="video-text gir">
         <p class="video-note">YouTube'da en çok izlenen tarifim (100 bin+)</p>
         <h2 id="video-title"></h2>
         <p class="lead" id="video-text"></p>
         <a class="btn btn-beyaz" id="video-recipe" href="#tarifler">Tarifi aç</a>
       </div>
-      <div id="video-slot"><!-- scripts.js doldurur --></div>
+      <div id="video-slot" class="gir"><!-- scripts.js doldurur --></div>
     </section>
 
     <section id="tarifler" class="recipes">
-      <h2>Çok sevilen tarifler</h2>
+      <h2 class="gir">Çok sevilen tarifler</h2>
       <div class="recipes-grid" id="recipes-grid"><!-- Kartlar scripts.js ile gelir --></div>
       <ul class="recipes-list" id="recipes-list"></ul>
     </section>
 
-    <section id="hesaplar" class="accounts">
-      <h2>Beni takip et</h2>
+    <section id="hesaplar" class="accounts koyu">
+      <div class="desen" aria-hidden="true"></div>
+      <h2 class="gir">Beni takip et</h2>
       <ul>
-        <li><a href="https://www.instagram.com/m.jeyanbulca" target="_blank" rel="noopener">
+        <li class="gir"><a href="https://www.instagram.com/m.jeyanbulca" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#ig" /></svg><span class="account-name">Instagram</span><span class="account-handle">@m.jeyanbulca</span><svg class="ok" aria-hidden="true"><use href="#ok" /></svg></a></li>
-        <li><a id="youtube" href="https://www.youtube.com/@m.jeyanbulca" target="_blank" rel="noopener">
+        <li class="gir"><a id="youtube" href="https://www.youtube.com/@m.jeyanbulca" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#yt" /></svg><span class="account-name">YouTube</span><span class="account-handle">@m.jeyanbulca</span><svg class="ok" aria-hidden="true"><use href="#ok" /></svg></a></li>
-        <li><a href="https://www.tiktok.com/@m.jeyanbulca" target="_blank" rel="noopener">
+        <li class="gir"><a href="https://www.tiktok.com/@m.jeyanbulca" target="_blank" rel="noopener">
           <svg aria-hidden="true"><use href="#tt" /></svg><span class="account-name">TikTok</span><span class="account-handle">@m.jeyanbulca</span><svg class="ok" aria-hidden="true"><use href="#ok" /></svg></a></li>
       </ul>
     </section>
 
     <section class="about">
-      <div id="hakkimda">
+      <div id="hakkimda" class="gir">
         <h2>Hakkımda</h2>
         <p>Ben Jeyan. Her güne bir tabak yemek bırakıyorum, ama öyle sıradan değil: kimi gün anne eli değmiş gibi, kimi gün "Bu da neymiş böyle?" dedirtecek cinsten!</p>
         <p>Sarımsak sever misin? Ben seviyorum, ama sen istemezsen koymam. Salatalığı da kabuğuyla rendeliyorum, ziyan yok bizde!</p>
         <p>Mutfağa uğrayıp bir tabak al. Kalabalık sofralar güzeldir.</p>
       </div>
-      <div id="iletisim">
+      <div id="iletisim" class="gir">
         <h2>İletişim</h2>
         <p>Soruların, tarif isteklerin ve iş birliği için bana Instagram'dan mesaj atabilirsin.</p>
         <div class="actions">
@@ -99,6 +109,7 @@
 
   <footer class="site-footer">
     <span>© <span id="year">2026</span> Lezzet Günlüğü</span>
+    <button class="hareket" id="hareket-btn" type="button">Animasyonu durdur</button>
     <span>@m.jeyanbulca</span>
   </footer>
 

@@ -289,7 +289,7 @@ function videoCover(recipe){
 
 // ---------- Tarif listesi ----------
 function createCard(recipe){
-  return el("a", { className: "card", href: `#recipe-${recipe.id}` },
+  return el("a", { className: "card gir", href: `#recipe-${recipe.id}` },
     el("div", { className: "card-pic" }, photo(recipe.thumb, recipe.focus)),
     el("h3", { textContent: recipe.title }),
     el("p", { textContent: recipe.excerpt }),
@@ -298,7 +298,7 @@ function createCard(recipe){
 }
 
 function createRow(recipe){
-  return el("li", {}, el("a", { href: `#recipe-${recipe.id}` },
+  return el("li", { className: "gir" }, el("a", { href: `#recipe-${recipe.id}` },
     el("h3", { textContent: recipe.title }),
     el("span", { textContent: recipe.excerpt }),
     el("span", { textContent: recipe.note })
@@ -315,6 +315,42 @@ function renderRecipes(){
   const rest = recipes.filter(r => r !== top);
   $("recipes-grid").append(...rest.filter(r => r.thumb).map(createCard));
   $("recipes-list").append(...rest.filter(r => !r.thumb).map(createRow));
+}
+
+// ---------- Hareketler ----------
+function leaf(){
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#yaprak");
+  svg.append(use);
+  return svg;
+}
+
+function startMotion(){
+  // Şerit iki kez yazılır, yarısı kadar kayınca başa sarması görünmez
+  for(let i = 0; i < 2; i++) recipes.forEach(r => $("serit").append(el("span", { textContent: r.title }), leaf()));
+
+  // Bölümler ekrana girince yumuşakça belirir, yan yana olanlar sırayla
+  const items = document.querySelectorAll(".gir");
+  const show = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.transitionDelay = `${i * 90}ms`;
+      e.target.classList.add("geldi");
+      show.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.documentElement.classList.add("hareketli");
+  items.forEach(i => show.observe(i));
+
+  const btn = $("hareket-btn");
+  const setPaused = paused => {
+    document.documentElement.classList.toggle("dur", paused);
+    btn.textContent = paused ? "Animasyonu başlat" : "Animasyonu durdur";
+    try{ localStorage.setItem("dur", paused ? "1" : ""); } catch(e){ /* kayıt kapalıysa sorun değil */ }
+  };
+  btn.addEventListener("click", () => setPaused(!document.documentElement.classList.contains("dur")));
+  try{ if(localStorage.getItem("dur")) setPaused(true); } catch(e){ /* kayıt kapalı */ }
 }
 
 // ---------- Tarif detayı (#recipe-... adresiyle açılır) ----------
@@ -378,6 +414,7 @@ async function shareSite(){
 document.addEventListener("DOMContentLoaded", () => {
   $("year").textContent = new Date().getFullYear();
   renderRecipes();
+  startMotion();
 
   const menuBtn = $("menu-btn"), nav = $("nav");
   const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
