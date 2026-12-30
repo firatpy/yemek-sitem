@@ -213,6 +213,7 @@ img,iframe{display:block; border:0}
 }
 /* "Animasyonu durdur" düğmesi ve cihazdaki hareketi azalt ayarı */
 .dur *,.dur *::before,.dur *::after{animation-play-state:paused!important}
+.dur :is(.kelime span,.hero .lead,.hero .btn,.hero-pic,.detail){animation:none!important}   /* açılış hareketleri yarım kalıp gizlenmesin */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important; transition:none!important}
